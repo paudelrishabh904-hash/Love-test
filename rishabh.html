@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rishabh ❤️ Sandhya bebe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #b30059;
+        }
+
+        .quiz-box {
+            background: white;
+            padding: 25px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .question {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .options button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            background-color: #ff5f7e;
+            color: black;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .options button:hover {
+            background-color: #e6005c;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: green;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #660033;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>❤️ Rishabh Loves Sandhya Sapkota ❤️</h1>
+    <p>A small love quiz game 💕</p>
+
+    <div class="quiz-box">
+        <div id="question" class="question"></div>
+        <div class="options">
+            <button onclick="checkAnswer(0)"></button>
+            <button onclick="checkAnswer(1)"></button>
+            <button onclick="checkAnswer(2)"></button>
+            <button onclick="checkAnswer(3)"></button>
+        </div>
+        <div id="result"></div>
+    </div>
+
+    <footer>
+        Made for her bebe  puntu
+    </footer>
+
+    <script>
+        const quiz = [
+            {
+                question: "1) Rishabh birthday date?",
+                options: ["Chaitra 3", "Chaitra 2", "Chaitra 1", "Chaitra 4"],
+                answer: 2
+            },
+            {
+                question: "2) Who is the best person in we?",
+                options: ["Rishabh", "You", "Number 1 option", "Number 3 option"],
+                answer: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        const questionEl = document.getElementById("question");
+        const optionButtons = document.querySelectorAll(".options button");
+        const resultEl = document.getElementById("result");
+
+        function loadQuestion() {
+            resultEl.innerHTML = "";
+            questionEl.innerHTML = quiz[currentQuestion].question;
+            quiz[currentQuestion].options.forEach((opt, index) => {
+                optionButtons[index].innerHTML = opt;
+            });
+        }
+
+        function checkAnswer(selected) {
+            if (selected === quiz[currentQuestion].answer) {
+                resultEl.innerHTML = "✅ Correct! Love wins ❤️";
+            } else {
+                resultEl.innerHTML = "❌ Wrong bebe you are not wrong in every momment But love still wins 💕";
+            }
+
+            currentQuestion++;
+            if (currentQuestion < quiz.length) {
+                setTimeout(loadQuestion, 1500);
+            } else {
+                setTimeout(() => {
+                    questionEl.innerHTML = "🎉 Quiz Finished!";
+                    document.querySelector(".options").style.display = "none";
+                    resultEl.innerHTML = "Rishabh ❤️ Sandhya Forever";
+                }, 1500);
+            }
+        }
+
+        loadQuestion();
+    </script>
+
+</body>
+</html>
+
+
